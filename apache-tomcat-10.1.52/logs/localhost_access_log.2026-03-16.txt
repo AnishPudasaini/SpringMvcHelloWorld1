@@ -1,0 +1,3 @@
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:15:32 +0545] "GET /SpringMvcHelloWorld/hello HTTP/1.1" 200 1588
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:15:32 +0545] "GET /favicon.ico HTTP/1.1" 200 21630
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:15:40 +0545] "GET /SpringMvcHelloWorld/home HTTP/1.1" 200 4928
