@@ -1,0 +1,4 @@
+0:0:0:0:0:0:0:1 - - [03/Apr/2026:07:37:23 +0545] "POST /SpringMvcHelloWorld%201/api/users HTTP/1.1" 404 793
+0:0:0:0:0:0:0:1 - - [03/Apr/2026:08:10:40 +0545] "POST /SpringMvcHelloWorld/hello/api/users HTTP/1.1" 404 775
+0:0:0:0:0:0:0:1 - - [03/Apr/2026:08:14:22 +0545] "POST /SpringMvcHelloWorld/api/users HTTP/1.1" 500 7584
+0:0:0:0:0:0:0:1 - - [03/Apr/2026:08:16:50 +0545] "POST /SpringMvcHelloWorld/api/users HTTP/1.1" 500 7584

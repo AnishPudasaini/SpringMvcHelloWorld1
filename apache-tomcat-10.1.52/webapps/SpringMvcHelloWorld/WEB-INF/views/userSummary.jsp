@@ -60,7 +60,7 @@ margin-top:20px;
 
 </table>
 
-<a href="register" class="btn btn-warning">Register Another User</a>
+<a href="userRegister" class="btn btn-warning">Employee Registration</a>
 
 </div>
 

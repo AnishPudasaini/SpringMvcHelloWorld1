@@ -1,0 +1,15 @@
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:06:49:57 +0545] "GET /SpringMvcHelloWorld/hello HTTP/1.1" 200 1588
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:06:49:57 +0545] "GET /favicon.ico HTTP/1.1" 200 21630
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:06:50:06 +0545] "GET /SpringMvcHelloWorld/users HTTP/1.1" 404 756
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:00:30 +0545] "GET /api/users HTTP/1.1" 404 765
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:02:19 +0545] "GET /api/users HTTP/1.1" 404 765
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:02:33 +0545] "POST /api/users HTTP/1.1" 404 765
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:09:03 +0545] "GET /SpringMvcHelloWorld/api/users HTTP/1.1" 200 42
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:10:27 +0545] "POST /SpringMvcHelloWorld/api/users HTTP/1.1" 200 100
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:11:09 +0545] "GET /SpringMvcHelloWorld/api/users HTTP/1.1" 200 103
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:36:57 +0545] "GET /SpringMvcHelloWorld/hello HTTP/1.1" 200 534
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:36:58 +0545] "GET /SpringMvcHelloWorld/css/style.css HTTP/1.1" 200 2068
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:39:06 +0545] "POST /SpringMvcHelloWorld/api/register HTTP/1.1" 400 763
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:44:10 +0545] "POST /SpringMvcHelloWorld/api/register HTTP/1.1" 400 119
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:45:16 +0545] "POST /SpringMvcHelloWorld/api/register HTTP/1.1" 400 68
+0:0:0:0:0:0:0:1 - - [01/Apr/2026:07:46:01 +0545] "POST /SpringMvcHelloWorld/api/register HTTP/1.1" 400 763
