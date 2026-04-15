@@ -51,17 +51,22 @@ document.getElementById("registrationForm").addEventListener("submit", function(
     fetch("${pageContext.request.contextPath}/api/employees", {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Authorization": "Bearer ${sessionScope.jwtToken}"
         },
         body: JSON.stringify(data)
     })
     .then(res => res.json())
     .then(result => {
         if(result.status === "success"){
-            alert("Employee Registered Successfully!");
+            window.location.href = "${pageContext.request.contextPath}/register/summary?name=" + encodeURIComponent(data.name) + "&email=" + encodeURIComponent(data.email) + "&contactNumber=" + encodeURIComponent(data.contactNumber) + "&position=" + encodeURIComponent(data.position);
         } else {
-            alert("Error!");
+            alert("Error! " + (result.message || ""));
         }
+    })
+    .catch(err => {
+        console.error("Fetch error: ", err);
+        alert("Network Error!");
     });
 });
 </script>

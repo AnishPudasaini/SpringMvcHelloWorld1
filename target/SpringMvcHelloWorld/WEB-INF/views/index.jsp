@@ -200,7 +200,7 @@ padding-bottom:20px;
 <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
 
 <li class="nav-item">
-<a class="nav-link" href="userRegister">Register</a>
+<a class="nav-link" href="signup">Register / Login</a>
 </li>
 </ul>
 

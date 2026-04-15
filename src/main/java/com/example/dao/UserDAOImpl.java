@@ -96,4 +96,12 @@ public class UserDAOImpl implements UserDAO {
 
         return rows > 0;
     }
+
+    @Override
+    public UserDTO findByName(String name) {
+        List<UserDTO> list = jdbcTemplate.query(
+                "SELECT * FROM users WHERE name=?", rowMapper, name);
+
+        return list.isEmpty() ? null : list.get(0);
+    }
 }

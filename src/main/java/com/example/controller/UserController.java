@@ -95,62 +95,99 @@
 
 package com.example.controller;
 
-import com.example.dto.UserDTO;
-import com.example.model.UserForm;
+import com.example.security.JwtUtil;
 import com.example.service.UserService;
+import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.List;
-
+/**
+ * Handles user registration, login, and logout.
+ * Stores the logged-in username and JWT token in the HTTP session.
+ * See AUTHENTICATION_DOCUMENTATION.md for full details.
+ */
 @Controller
 public class UserController {
+
+    private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
     @Autowired
     private UserService userService;
 
-    // ================= JSP =================
+    @Autowired
+    private JwtUtil jwtUtil;
 
-    @GetMapping("/userRegister")
-    public String showForm(Model model) {
-        model.addAttribute("user", new UserForm());
-        return "userRegistration";
+    // ==================== LOGIN ====================
+
+    @GetMapping("/login")
+    public String showLoginPage() {
+        return "login";
     }
 
-    @PostMapping("/userRegister")
-    public String registerUser(@ModelAttribute("user") UserForm user, Model model) {
+    @PostMapping("/login")
+    public String login(
+            @RequestParam("username") String username,
+            @RequestParam("password") String password,
+            HttpSession session,
+            Model model) {
 
-        // SAVE TO DATABASE (IMPORTANT)
-        UserDTO saved = userService.registerUser(
-                user.getName(),
-                user.getEmail(),
-                user.getPassword()
-        );
+        if (userService.authenticate(username, password)) {
+            session.setAttribute("loggedInUser", username);
+            // Generate a JWT token and store it in the session so that the
+            // employee form's JavaScript fetch() can send it in the Authorization
+            // header when calling JWT-protected API endpoints like /api/register.
+            String token = jwtUtil.generateToken(username);
+            session.setAttribute("jwtToken", token);
+            return "redirect:/register";
+        }
 
-        // SEND DATA TO JSP
-        model.addAttribute("user", saved);
-
-        return "userSummary";
+        model.addAttribute("error", "Invalid username or password.");
+        return "login";
     }
 
-    // ================= API =================
+    // ==================== REGISTER (User Account) ====================
 
-    @PostMapping("/api/users")
-    @ResponseBody
-    public UserDTO createUser(@RequestBody UserForm user) {
-
-        return userService.registerUser(
-                user.getName(),
-                user.getEmail(),
-                user.getPassword()
-        );
+    @GetMapping("/signup")
+    public String showSignupPage() {
+        return "signup";
     }
 
-    @GetMapping("/api/users")
-    @ResponseBody
-    public List<UserDTO> getAllUsers() {
-        return userService.getAllUsers();
+    @PostMapping("/signup")
+    public String signup(
+            @RequestParam("username") String username,
+            @RequestParam("password") String password,
+            @RequestParam("email") String email,
+            Model model) {
+
+        if (username.isBlank() || password.isBlank() || email.isBlank()) {
+            model.addAttribute("error", "All fields are required.");
+            return "signup";
+        }
+
+        if (password.length() < 6) {
+            model.addAttribute("error", "Password must be at least 6 characters.");
+            return "signup";
+        }
+
+        if (userService.registerUser(username, email, password) != null) {
+            return "redirect:/login?registered=true";
+        }
+
+        model.addAttribute("error", "Username already exists. Please choose another.");
+        return "signup";
+    }
+
+    // ==================== LOGOUT ====================
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login?loggedOut=true";
     }
 }

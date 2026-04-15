@@ -5,8 +5,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.sql.PreparedStatement;
+import java.sql.Statement;
 import java.util.List;
 
 /**
@@ -87,17 +91,21 @@ public class EmployeeDAOImpl implements EmployeeDAO {
     public EmployeeDTO save(EmployeeDTO employee) {
         String sql = "INSERT INTO employees (name, email, contact_number, position) VALUES (?, ?, ?, ?)";
         try {
-            // Run the INSERT query — the ? placeholders get replaced with actual values
-            jdbcTemplate.update(sql,
-                    employee.getName(),
-                    employee.getEmail(),
-                    employee.getContactNumber(),
-                    employee.getPosition()
-            );
+            // KeyHolder captures the auto-generated ID from the INSERT statement
+            KeyHolder keyHolder = new GeneratedKeyHolder();
 
-            // The database auto-generated an ID for the new employee. Let's retrieve it.
-            // CALL IDENTITY() is an H2 database command that returns the last generated ID.
-            Long generatedId = jdbcTemplate.queryForObject("CALL IDENTITY()", Long.class);
+            // Run the INSERT query using a PreparedStatement so we can retrieve the generated key
+            jdbcTemplate.update(connection -> {
+                PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+                ps.setString(1, employee.getName());
+                ps.setString(2, employee.getEmail());
+                ps.setString(3, employee.getContactNumber());
+                ps.setString(4, employee.getPosition());
+                return ps;
+            }, keyHolder);
+
+            // Retrieve the auto-generated ID from the KeyHolder
+            Long generatedId = keyHolder.getKey().longValue();
 
             employee.setId(generatedId);
             logger.info("Employee inserted successfully with id: {}", generatedId);
@@ -170,7 +178,8 @@ public class EmployeeDAOImpl implements EmployeeDAO {
             employee.setId(id);
             logger.info("Employee updated successfully with id: {}", id);
             return employee;
-        } catch (Exception e) {logger.error("Database error while updating employee with id {}: {}", id, e.getMessage(), e);
+        } catch (Exception e) {
+            logger.error("Database error while updating employee with id {}: {}", id, e.getMessage(), e);
             throw e;
         }
     }

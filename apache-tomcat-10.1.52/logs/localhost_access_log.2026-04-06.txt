@@ -41,3 +41,5 @@
 0:0:0:0:0:0:0:1 - - [06/Apr/2026:09:36:20 +0545] "GET /SpringMvcHelloWorld/api/users/1 HTTP/1.1" 404 770
 0:0:0:0:0:0:0:1 - - [06/Apr/2026:09:36:27 +0545] "GET /SpringMvcHelloWorld/api/users/11 HTTP/1.1" 404 771
 0:0:0:0:0:0:0:1 - - [06/Apr/2026:09:37:55 +0545] "GET /SpringMvcHelloWorld/api/users/1 HTTP/1.1" 404 770
+0:0:0:0:0:0:0:1 - - [06/Apr/2026:09:52:22 +0545] "POST /SpringMvcHelloWorld/api/users HTTP/1.1" 200 81
+0:0:0:0:0:0:0:1 - - [06/Apr/2026:09:53:16 +0545] "GET /SpringMvcHelloWorld/api/users HTTP/1.1" 200 805

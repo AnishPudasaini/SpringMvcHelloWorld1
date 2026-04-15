@@ -46,8 +46,16 @@ public class UserService {
     private UserDAO userDAO;
 
     public UserDTO registerUser(String name, String email, String password) {
+        if (userDAO.findByName(name) != null) {
+            return null; // Username taken
+        }
         UserDTO user = new UserDTO(name, email, password);
         return userDAO.save(user);
+    }
+
+    public boolean authenticate(String name, String password) {
+        UserDTO user = userDAO.findByName(name);
+        return user != null && user.getPassword().equals(password);
     }
 
     public List<UserDTO> getAllUsers() {
