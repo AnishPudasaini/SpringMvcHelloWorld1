@@ -78,6 +78,12 @@
             <artifactId>h2</artifactId>
             <version>2.2.224</version>
         </dependency>
+        <!-- File Upload (REQUIRED for image upload) -->
+        <dependency>
+             <groupId>commons-fileupload</groupId>
+             <artifactId>commons-fileupload</artifactId>
+             <version>1.5</version>
+        </dependency>
 
         <!-- SLF4J API - logging facade -->
         <dependency>

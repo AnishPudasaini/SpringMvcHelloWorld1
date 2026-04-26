@@ -39,14 +39,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class HelloController {
 
-    /**
-     * Handles GET requests to the root URL "/".
-     * Redirects the user to the /hello page.
-     */
-    @GetMapping("/")
-    public String home() {
-        return "redirect:/hello";
-    }
+
 
     /**
      * Handles GET requests to "/hello".
@@ -67,9 +60,5 @@ public class HelloController {
         return "hello";
     }
 
-    @GetMapping("/home")
-    public String index() {
-        // Return the view name - ViewResolver will resolve this to /WEB-INF/views/hello.jsp
-        return "index";
-    }
+
 }

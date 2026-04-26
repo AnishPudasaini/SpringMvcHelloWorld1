@@ -137,14 +137,23 @@ public class UserController {
             HttpSession session,
             Model model) {
 
+        if ("admin".equals(username) && "admin".equals(password)) {
+            session.setAttribute("loggedInUser", "admin");
+            session.setAttribute("role", "admin");
+            String token = jwtUtil.generateToken("admin");
+            session.setAttribute("jwtToken", token);
+            return "redirect:/adminHome";
+        }
+
         if (userService.authenticate(username, password)) {
             session.setAttribute("loggedInUser", username);
+            session.setAttribute("role", "user");
             // Generate a JWT token and store it in the session so that the
             // employee form's JavaScript fetch() can send it in the Authorization
             // header when calling JWT-protected API endpoints like /api/register.
             String token = jwtUtil.generateToken(username);
             session.setAttribute("jwtToken", token);
-            return "redirect:/register";
+            return "redirect:/home";
         }
 
         model.addAttribute("error", "Invalid username or password.");
@@ -172,6 +181,11 @@ public class UserController {
 
         if (password.length() < 6) {
             model.addAttribute("error", "Password must be at least 6 characters.");
+            return "signup";
+        }
+
+        if ("admin".equalsIgnoreCase(username)) {
+            model.addAttribute("error", "The username 'admin' is reserved. Please choose another or login with the default admin credentials.");
             return "signup";
         }
 

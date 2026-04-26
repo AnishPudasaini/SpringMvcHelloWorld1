@@ -15,6 +15,17 @@ public class SessionAuthInterceptor implements HandlerInterceptor {
             response.sendRedirect(request.getContextPath() + "/login");
             return false;
         }
+
+        String uri = request.getRequestURI();
+        if (uri.endsWith("/productForm") || uri.endsWith("/productSave") || uri.endsWith("/productDelete")) {
+            String role = (String) session.getAttribute("role");
+            if (!"admin".equals(role)) {
+                // Not an admin, redirect to home page
+                response.sendRedirect(request.getContextPath() + "/userProducts");
+                return false;
+            }
+        }
+
         return true;
     }
 }
